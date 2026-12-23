@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>يا مال العز | مدارس جاد العالمية</title>
+
+<link rel="stylesheet" href="style.css">
+<!-- The app changes this page orientation when printing. -->
+<style id="printPageStyle">@page{size:A4 landscape;margin:0}</style>
+
+</head>
+<body>
+<header class="top"><img class="logo" src="assets/jad-logo.webp" alt="مدارس جاد العالمية">
+<nav class="navsteps" id="navsteps" hidden><div class="step active"><span>١</span>بياناتي</div><i class="sep"></i><div class="step"><span>٢</span>لمن الرسالة</div><i class="sep"></i><div class="step"><span>٣</span>رسالتي</div><i class="sep"></i><div class="step"><span>٤</span>شهادتي</div>
+</nav><div class="brand"><img class="campaign-logo" src="assets/ya-mal-al-ezz-logo.webp" alt="يا مال العز"></div>
+</header>
+<main id="home" class="screen">
+<section class="landing"><div class="wrap hero-inner"><div class="hero-copy"><div class="eyebrow">مشاركة من أسرة مدارس جاد في الحملة الوطنية</div><h1 class="campaign campaign-mark"><img class="official-mark" src="assets/ya-mal-al-ezz-logo.webp" alt="يا مال العز"></h1><p class="slogan">حين يكون الوفاء لأهل الوفاء</p><h2>رسالة إلى بطل</h2><p>رسالة شكر وامتنان إلى أبطال الوطن وأسرهم، تُركَّب من عبارات مختارة بعناية فتخرج بخطٍّ جميل، وفي ختامها شهادة شكر وتقدير. ويمكنك أيضا إصدار بطاقة ولاء خاصة بك بشعار يا مال العز.</p><div class="hints"><div class="hint">شهادة A4 جاهزة للطباعة: نصفها رسالتك ونصفها شهادتك</div><div class="hint">بطاقة ولاء A4 جاهزة للطباعة</div></div><div class="steps"><div class="step"><span>١</span>بياناتي</div><i class="sep"></i><div class="step"><span>٢</span>لمن الرسالة</div><i class="sep"></i><div class="step"><span>٣</span>رسالتي</div><i class="sep"></i><div class="step"><span>٤</span>شهادتي</div></div><button class="primary" id="start">لنبدأ <span class="arr">‹</span></button></div><div class="preview-area"><div class="preview-label">نموذج الرسالة والشهادة</div><div class="papers"><div class="sheet letter"><img src="assets/jad-logo.webp" alt=""><h3>رسالة إلى بطل</h3><div class="lines">إلى بطل الوطن،<br>من قلبي أبعث لك رسالة وفاء،<br>شكرًا لأنك تحمي وطننا الغالي،<br>وتسهر على أمنه وأمانه.<br>دام عزك يا وطن.</div><img class="mini-campaign" src="assets/ya-mal-al-ezz-logo.webp" alt="يا مال العز"></div><div class="sheet inset"><img src="assets/jad-logo.webp" alt=""><h3>شهادة شكر وتقدير</h3><p>تمنح مدارس جاد العالمية هذه الشهادة</p><div class="sample">اسم الطالب / الطالبة</div><p>لمشاركته المميزة في مبادرة الوفاء<br>لأبطال الوطن وأسرهم</p><img class="mini-campaign" src="assets/ya-mal-al-ezz-logo.webp" alt="يا مال العز"></div></div></div></div>
+</section>
+</main>
+<main id="profile" class="screen profile" hidden>
+<section class="profile-header"><div class="wrap"><div class="eyebrow">بياناتي</div><h1>عرّفنا بك</h1><p>هذه البيانات تُكتب في شهادة الشكر والتقدير، فلتكن صحيحة وكاملة.</p></div>
+</section>
+<form class="wrap work" id="profileForm">
+<section class="panel"><h2>بيانات المشارك</h2><p class="panel-sub">البيانات كما ستظهر في الشهادة.</p><div class="field"><span class="flabel">أنا</span><div class="gender"><label><input type="radio" name="gender" value="طالب" required><span>طالب</span></label><label><input type="radio" name="gender" value="طالبة"><span>طالبة</span></label><label><input type="radio" name="gender" value="موظف"><span>موظف</span></label><label><input type="radio" name="gender" value="موظفة"><span>موظفة</span></label></div></div><div class="field"><label for="name">الاسم كما يظهر في الشهادة</label><input id="name" type="text" maxlength="75" placeholder="مثال: عبدالله محمد الأحمد" required><small id="nameHint">الاسم الثنائي أو الثلاثي، بالحروف العربية فقط</small></div><div class="twocol" id="studentFields"><div class="field"><label for="stage">المرحلة</label><select id="stage" required><option value="">اختر المرحلة</option><option>رياض الأطفال</option><option>الابتدائية</option><option>المتوسطة</option><option>الثانوية</option></select></div><div class="field"><label for="grade">الصف</label><select id="grade" required disabled><option value="">اختر الصف</option></select></div></div><div class="field" id="staffFields" hidden><label for="jobTitle">المسمّى الوظيفي</label><input id="jobTitle" type="text" placeholder="مثال: معلمة اللغة الإنجليزية / منسق أكاديمي" maxlength="75" dir="auto" disabled><small>سيظهر المسمّى الوظيفي بجانب اسمك في المستند المطبوع.</small><p class="form-error" id="jobError" hidden></p></div><p class="form-error" id="nameError" hidden></p><div class="form-end"><button type="button" class="back" id="back">رجوع</button><button type="submit" class="primary">التالي <span class="arr">‹</span></button></div>
+</section>
+<section class="panel"><h2>اختر نوع مشاركتك</h2><p class="panel-sub">عبّر عن امتنانك لأبطال الوطن بالطريقة التي تفضلها.</p><div class="options"><label class="option"><input type="radio" name="mode" value="general" checked><span class="optinner"><span class="opt-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span><span class="opt-copy"><span class="opt-title">إهداء إلى بطل</span><span class="opt-desc">إهداء شكر وتقدير لأحد أبطال الوطن</span></span><span class="opt-radio"></span></span></label><label class="option"><input type="radio" name="mode" value="hero-family"><span class="optinner"><span class="opt-icon"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3z"/><path d="M12 16s-5-3-3-5c1-1 2-1 3 1 1-2 2-2 3-1 2 2-3 5-3 5z"/></svg></span><span class="opt-copy"><span class="opt-title">إهداء إلى أسرة بطل</span><span class="opt-desc">إهداء وفاء وعرفان لأسرة أحد أبطال الوطن</span></span><span class="opt-radio"></span></span></label><label class="option"><input type="radio" name="mode" value="family"><span class="optinner"><span class="opt-icon"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3z"/><path d="M12 16s-5-3-3-5c1-1 2-1 3 1 1-2 2-2 3-1 2 2-3 5-3 5z"/></svg></span><span class="opt-copy"><span class="opt-title">رسالة مخصصة إلى بطل من أسرتك</span><span class="opt-desc">رسالة شخصية لبطل من أسرتك، بحسب صلة القرابة</span></span><span class="opt-radio"></span></span></label><label class="option"><input type="radio" name="mode" value="card"><span class="optinner"><span class="opt-icon gold-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg></span><span class="opt-copy"><span class="opt-title">بطاقة ولاء خاصة بك بشعار يا مال العز</span><span class="opt-desc">بطاقة وطنية تحمل اسمك وعبارة الولاء والانتماء</span></span><span class="opt-radio"></span></span></label></div><div class="card-hint"><div><span>مبادرة مدارس جاد العالمية</span><br><b>وفاء لأبطال الوطن</b></div><img class="card-logo" src="assets/ya-mal-al-ezz-logo.webp" alt="يا مال العز"></div>
+</section>
+</form>
+</main>
+<footer class="footer"><span>#يا_مال_العز · اعتزاز · @EatizazSA</span><span>مدارس جاد العالمية</span><span>لا تُرسل بيانات المشاركين إلى أي جهة</span>
+</footer>
+<main id="relationScreen" class="screen flow-screen" hidden>
+<section class="flow-header"><div class="wrap"><div class="eyebrow">لمن الرسالة</div><h1>من بطلك في أسرتك؟</h1><p>اختر صلة القرابة؛ ستظهر تلقائيًا في عنوان رسالتك.</p></div>
+</section>
+<div class="wrap flow-body">
+<section class="panel recipient-panel"><h2>اختر هوية البطل</h2>
+<form id="relationForm"><div class="relation-list" id="relationList"></div><div class="compose-actions"><button type="button" class="back" id="relationBack">رجوع</button><button class="primary" type="submit" id="relationNext">التالي <span class="arr">‹</span></button></div>
+</form>
+</section></div>
+</main>
+<main id="composeScreen" class="screen flow-screen" hidden>
+<section class="flow-header"><div class="wrap"><div class="eyebrow">رسالتي</div><h1 id="composeTitle">رسالتك إلى بطل الوطن</h1><p>اختر عبارة واحدة من كل جزء من الأجزاء الأربعة؛ تتكوّن رسالتك في المعاينة مباشرة.</p></div>
+</section>
+<div class="wrap flow-body flow-grid">
+<section class="panel" id="composePanel"><div class="message-tabs" id="messageTabs" role="tablist" aria-label="أجزاء الرسالة"></div><h2 id="partTitle">التحية</h2><p class="panel-sub" id="partHelp">اختر بداية رسالتك.</p><div id="phraseSet" class="phrase-set" role="radiogroup" aria-labelledby="partTitle"></div>
+<div class="compose-actions"><button class="back" type="button" id="composeBack">رجوع</button><button class="secondary" type="button" id="randomLetter">رسالة عشوائية ↻</button></div>
+<div class="review-box" id="letterReview" hidden><h3>رسالتك جاهزة</h3><p>راجِع البيانات قبل إصدار الشهادة.</p><dl class="review-info"><dt>الاسم</dt><dd data-review="name"></dd><dt data-review-label="detail">الصف</dt><dd data-review="detail"></dd><dt>المدرسة</dt><dd>مدارس جاد العالمية</dd></dl><div class="issue-row"><button class="back" type="button" id="editLetterData">تعديل البيانات</button><button class="primary" id="issueLetter" type="button">إصدار الشهادة <span class="arr">‹</span></button></div></div>
+</section>
+<section class="panel live-panel"><h2>معاينة الرسالة</h2><div class="canvas-frame"><canvas id="letterPreview" role="img" aria-label="معاينة مباشرة لرسالة الإهداء"></canvas></div><button type="button" class="secondary" id="zoomLetter">تكبير المعاينة</button>
+</section>
+</div>
+</main>
+<main id="loyaltyScreen" class="screen flow-screen" hidden>
+<section class="flow-header"><div class="wrap"><div class="eyebrow">بطاقة الولاء</div><h1>بطاقة ولاء خاصة بك</h1><p>اختر عبارة تعبّر عن فخرك بالوطن وأبطاله، لتُضاف إلى بطاقتك الشخصية.</p></div>
+</section>
+<div class="wrap flow-body flow-grid">
+<section class="panel"><h2>اختر عبارة الولاء</h2><div class="phrase-set" id="loyaltyChoices" role="radiogroup" aria-label="عبارات الولاء"></div><dl class="review-info"><dt>الاسم</dt><dd data-review="name"></dd><dt data-review-label="detail">الصف</dt><dd data-review="detail"></dd><dt>المدرسة</dt><dd>مدارس جاد العالمية</dd></dl><div class="compose-actions"><button class="back" type="button" id="loyaltyBack">رجوع</button><button class="primary" type="button" id="issueCard" disabled>إصدار بطاقة الولاء <span class="arr">‹</span></button></div>
+</section>
+<section class="panel live-panel"><h2>معاينة بطاقة الولاء</h2><div class="canvas-frame"><canvas id="cardPreview" role="img" aria-label="معاينة بطاقة الولاء"></canvas></div><button type="button" class="secondary" id="zoomCard">تكبير المعاينة</button>
+</section></div>
+</main>
+<main id="resultScreen" class="screen flow-screen" hidden>
+<section class="flow-header"><div class="wrap"><div class="eyebrow" id="resultEyebrow">شهادتي</div><h1 id="resultTitle">شكرًا لك.. شهادتك جاهزة</h1><p id="resultDescription"></p></div>
+</section>
+<div class="wrap flow-body">
+<section class="panel result-panel" id="resultPanel"><div class="canvas-frame"><canvas id="resultCanvas" role="img" aria-label="المستند النهائي الجاهز للطباعة"></canvas></div><div class="result-actions"><button class="primary" type="button" id="downloadResult">تنزيل الشهادة (PNG)</button><button class="secondary" type="button" id="printResult">طباعة / حفظ PDF</button><button class="back" type="button" id="resultBack">تعديل الرسالة</button><button class="back" type="button" id="again">مشاركة جديدة</button></div><p id="resultNote" class="result-note"></p>
+</section></div>
+</main>
+<div class="zoom-overlay" role="dialog" aria-modal="true" aria-label="معاينة مكبّرة" id="zoomOverlay" hidden><img id="zoomImage" alt="المعاينة المكبرة"><button type="button" class="zoom-close" id="zoomClose">إغلاق</button></div>
+<div id="printArea" class="print-area"><img id="printImage" alt="المستند للطباعة"></div>
+<script src="app.js"></script></body></html>
