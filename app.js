@@ -22,22 +22,22 @@ const LOYALTY_QUOTES=[
 ];
 const GRADES={'رياض الأطفال':['KG1','KG2','KG3'],'الابتدائية':['الأول','الثاني','الثالث','الرابع','الخامس','السادس'],'المتوسطة':['الأول','الثاني','الثالث'],'الثانوية':['الأول','الثاني','الثالث']};
 const STAGE_SUFFIX={'الابتدائية':'الابتدائي','المتوسطة':'المتوسط','الثانوية':'الثانوي'};
-const initialState=()=>({name:'',gender:'',stage:'',grade:'',jobTitle:'',mode:'general',relation:'',parts:[null,null,null,null],tab:0,quote:null});
+const initialState=()=>({name:'',gender:'',stage:'',grade:'',childGender:'',childName:'',mode:'general',relation:'',parts:[null,null,null,null],tab:0,quote:null});
 function gradeLabel(s){return s.stage==='رياض الأطفال'?'رياض الأطفال – '+s.grade:'الصف '+s.grade+' '+(STAGE_SUFFIX[s.stage]||'')}
-function isStaff(role){return role==='موظف'||role==='موظفة'}
-function isFeminine(s){return s.gender==='طالبة'||s.gender==='موظفة'}
-function participantDetail(s){return isStaff(s.gender)?s.jobTitle:gradeLabel(s)}
-function recipientLabel(s){return {'طالب':'للطالب','طالبة':'للطالبة','موظف':'للموظف','موظفة':'للموظفة'}[s.gender]||'للمشارك'}
-function isStaffName(s){return s.length<=75&&/\p{L}.*\p{L}/u.test(s)&&/^[\p{L}\p{M} .’'\-]+$/u.test(s)}
-function isJobTitle(s){return s.length<=75&&/\p{L}/u.test(s)&&!/[\p{Cc}\p{Cf}]/u.test(s)}
+function isParent(role){return role==='ولي أمر'||role==='ولية أمر'}
+function isFeminine(s){return s.gender==='طالبة'||s.gender==='ولية أمر'}
+function participantDetail(s){return isParent(s.gender)?s.gender+' '+(s.childGender==='طالبة'?'الطالبة ':'الطالب ')+s.childName:gradeLabel(s)}
+function recipientLabel(s){return {'طالب':'للطالب','طالبة':'للطالبة','ولي أمر':'لولي الأمر','ولية أمر':'لولية الأمر'}[s.gender]||'للمشارك'}
+function isParentName(s){return s.length<=75&&/\p{L}.*\p{L}/u.test(s)&&/^[\p{L}\p{M} .’'\-]+$/u.test(s)}
 function heroTitle(s){return s.mode==='family'?'رسالة إلى البطل '+s.relation+' العزيز':s.mode==='hero-family'?'رسالة إلى أسرة البطل':'رسالة إلى بطل'}
 function greeting(s){return s.mode==='family'?'إلى '+s.relation+' العزيز، بطل أسرتي ووطننا،':s.mode==='hero-family'?'إلى أسرة البطل،':'إلى بطل الوطن،'}
-const STAFF_HERO_PHRASES=HERO_PHRASES.map((part,i)=>part.map((phrase,j)=>{
+const PARENT_HERO_PHRASES=HERO_PHRASES.map((part,i)=>part.map((phrase,j)=>{
  if(i===0&&j===1)return 'من مدارس جاد العالمية أرسل إليك كلمات تقديرٍ من القلب.';
- if(i===3&&j===0)return 'سأظلّ أعتزّ بك، وسأجتهد في عملي لأخدم وطني بالعلم والعطاء.';
+ if(i===3&&j===0)return 'سأظلّ أعتزّ بك، وأغرس في أبنائي حبّ الوطن والوفاء لأبطاله.';
  return phrase;
 }));
-function phrasesFor(s){return s.mode==='hero-family'?FAMILY_PHRASES:isStaff(s.gender)?STAFF_HERO_PHRASES:HERO_PHRASES}
+const PARENT_FAMILY_PHRASES=FAMILY_PHRASES.map((part,i)=>part.map((phrase,j)=>i===0&&j===1?'من أسرة مدارس جاد العالمية أبعث إليكم كلمات محبةٍ واعتزاز.':phrase));
+function phrasesFor(s){return s.mode==='hero-family'?(isParent(s.gender)?PARENT_FAMILY_PHRASES:FAMILY_PHRASES):isParent(s.gender)?PARENT_HERO_PHRASES:HERO_PHRASES}
 function chosenPhrases(s){return s.parts.map((n,i)=>n===null?'':phrasesFor(s)[i][n])}
 function allChosen(s){return s.parts.every(n=>Number.isInteger(n)&&n>=0&&n<5)}
 function isArabicName(s){const v=s.trim().split(/\s+/);return v.length>=2&&v.length<=3&&v.every(w=>/\p{L}/u.test(w)&&Array.from(w).every(c=>/[\p{L}\p{M}]/u.test(c)&&(/[\p{Script=Arabic}]/u.test(c)||/\p{M}/u.test(c))))&&s.length<=75}
@@ -75,7 +75,7 @@ function multiline(ctx,txt,x,y,width,height,size,min=14,bold=false,color=C.text,
 }
 function detailAt(ctx,s,x,y,width,height,size,bold,color,align='center'){
  const detail=participantDetail(s);
- if(!isStaff(s.gender)){textAt(ctx,detail,x,y,size,bold,color,align);return}
+ if(!isParent(s.gender)){textAt(ctx,detail,x,y,size,bold,color,align);return}
  const f=fitLines(ctx,detail,width,height,size,10,bold,1.22);
  const step=f.step; const top=y-(f.lines.length-1)*step/2;
  font(ctx,f.size,bold);ctx.fillStyle=color;ctx.textAlign=align;ctx.direction='rtl';ctx.textBaseline='middle';
@@ -114,7 +114,7 @@ function drawCertificate(ctx,s,a,w=600,h=850){
  textAt(ctx,'تتقدم مدارس جاد العالمية بالشكر والتقدير',w/2,260,18,false,C.muted);
  textAt(ctx,recipientLabel(s),w/2,298,17,false,C.muted);
  multiline(ctx,s.name,w/2,319,w-100,100,35,21,true,C.deep,'center',1.27,true);goldRule(ctx,78,w-78,428);
- detailAt(ctx,s,w/2,458,w-100,40,18,true,C.olive);
+ detailAt(ctx,s,w/2,458,w-100,48,18,true,C.olive);
  multiline(ctx, 'لمشاركت'+(isFeminine(s)?'ها':'ه')+' المتميزة في مبادرة «يا مال العز»،\nوتعبير'+(isFeminine(s)?'ها':'ه')+' عن الفخر والاعتزاز بأبطال الوطن وأسرهم.',w/2,482,w-96,95,19,15,false,C.text,'center',1.62,true);
  imageContain(ctx,a.campaign,143,593,w-286,75);
  photoBand(ctx,a.hero,w,h,160);textAt(ctx,'حين يكون الوفاء لأهل الوفاء',w/2,h-49,20,true,C.cream)
@@ -130,7 +130,7 @@ function drawLoyalty(ctx,s,a,w=600,h=850){
  imageContain(ctx,a.campaign,105,168,w-210,102);
  medal(ctx,w/2,363,179,87);
  multiline(ctx,s.name||'اسم المشارك',w/2,313,305,56,27,17,true,'#fff5dd','center',1.25,true);
- detailAt(ctx,s,w/2,388,265,40,18,false,'#e9d4a1');
+ detailAt(ctx,s,w/2,388,265,48,18,false,'#e9d4a1');
  goldRule(ctx,70,w-70,491);
  const quote=s.quote===null?'اختر عبارة الولاء لتظهر هنا.':LOYALTY_QUOTES[s.quote];
  multiline(ctx,quote,w/2,510,w-94,174,26,19,true,C.deep,'center',1.65,true);
@@ -171,32 +171,44 @@ function changeScreen(id,step=0){
  document.title=(id==='home'?'يا مال العز':id==='profile'?'عرّفنا بك':id==='relationScreen'?'هوية البطل':id==='composeScreen'?'رسالتي':id==='loyaltyScreen'?'بطاقة الولاء':'المستند جاهز')+' | مدارس جاد العالمية';
 }
 function refreshPreview(){if(!assets.jad)return;if(page==='composeScreen')renderDocument($('letterPreview'),state,assets,'letter');if(page==='loyaltyScreen')renderDocument($('cardPreview'),state,assets,'card');if(page==='resultScreen'&&resultType)renderDocument($('resultCanvas'),state,assets,resultType,true)}
-function setReview(){document.querySelectorAll('[data-review="name"]').forEach(el=>el.textContent=state.name);document.querySelectorAll('[data-review-label="detail"]').forEach(el=>el.textContent=isStaff(state.gender)?'المسمّى الوظيفي':'الصف');document.querySelectorAll('[data-review="detail"]').forEach(el=>el.textContent=participantDetail(state))}
+function setReview(){document.querySelectorAll('[data-review="name"]').forEach(el=>el.textContent=state.name);document.querySelectorAll('[data-review-label="detail"]').forEach(el=>el.textContent=isParent(state.gender)?'صلة المشارك بالطالب':'الصف');document.querySelectorAll('[data-review="detail"]').forEach(el=>el.textContent=participantDetail(state))}
 function restoreGrades(){const st=$('stage').value;const sel=$('grade');const current=sel.value;sel.replaceChildren(new Option('اختر الصف',''));(GRADES[st]||[]).forEach(v=>sel.add(new Option(v,v)));if((GRADES[st]||[]).includes(current))sel.value=current;sel.disabled=!st}
 function currentRole(){return document.querySelector('[name="gender"]:checked')?.value||''}
+function syncChildLabel(){
+ const child=document.querySelector('[name="childGender"]:checked')?.value||'';
+ $('childNameLabel').textContent=child==='طالبة'?'اسم الطالبة':child==='طالب'?'اسم الطالب':'اسم الطالب / الطالبة';
+}
 function syncParticipantFields(){
- const staff=isStaff(currentRole());
- $('studentFields').hidden=staff;$('stage').disabled=staff;$('stage').required=!staff;
- $('grade').required=!staff;
- if(staff)$('grade').disabled=true;else restoreGrades();
- $('staffFields').hidden=!staff;$('jobTitle').disabled=!staff;$('jobTitle').required=staff;
- $('nameHint').textContent=staff?'اكتب اسمك كما ترغب في ظهوره (عربي أو إنجليزي).':'الاسم الثنائي أو الثلاثي، بالحروف العربية فقط';
- $('name').setCustomValidity('');$('nameError').hidden=true;$('jobTitle').setCustomValidity('');$('jobError').hidden=true;
+ const role=currentRole(),parent=isParent(role);
+ $('studentFields').hidden=parent;$('stage').disabled=parent;$('stage').required=!parent;
+ $('grade').required=!parent;
+ if(parent)$('grade').disabled=true;else restoreGrades();
+ $('parentFields').hidden=!parent;
+ document.querySelectorAll('[name="childGender"]').forEach(el=>{el.disabled=!parent;el.required=parent});
+ $('childName').disabled=!parent;$('childName').required=parent;
+ $('nameLabel').textContent=parent?(role==='ولية أمر'?'اسم ولية الأمر':'اسم ولي الأمر'):'الاسم كما يظهر في الشهادة';
+ $('nameHint').textContent=parent?'اكتب اسمك كما ترغب في ظهوره (عربي أو إنجليزي).':'الاسم الثنائي أو الثلاثي، بالحروف العربية فقط';
+ $('name').setCustomValidity('');$('nameError').hidden=true;
+ $('childName').setCustomValidity('');$('childNameError').hidden=true;
+ syncChildLabel();
 }
 $('stage').onchange=restoreGrades;
 document.querySelectorAll('[name="gender"]').forEach(el=>el.addEventListener('change',syncParticipantFields));
-$('jobTitle').addEventListener('input',()=>{$('jobTitle').setCustomValidity('');$('jobError').hidden=true});
+document.querySelectorAll('[name="childGender"]').forEach(el=>el.addEventListener('change',syncChildLabel));
+$('childName').addEventListener('input',()=>{$('childName').setCustomValidity('');$('childNameError').hidden=true});
 $('name').addEventListener('input',()=>{$('name').setCustomValidity('');$('nameError').hidden=true});
 $('start').onclick=()=>changeScreen('profile',0);
 $('back').onclick=()=>{if(editReturn){const ret=editReturn;editReturn=null;ret==='loyaltyScreen'?openLoyalty():openCompose(false)}else changeScreen('home')};
 $('profileForm').onsubmit=e=>{
  e.preventDefault();
- const name=normalizeStudentName($('name').value),role=currentRole(),staff=isStaff(role),job=normalizeStudentName($('jobTitle').value);
- if(!(staff?isStaffName(name):isArabicName(name))){$('nameError').hidden=false;$('nameError').textContent=staff?'يرجى إدخال اسم صحيح باللغة العربية أو الإنجليزية.':'يرجى إدخال اسم ثنائي أو ثلاثي بالحروف العربية فقط.';$('name').setCustomValidity($('nameError').textContent);$('name').reportValidity();return}
- if(staff&&!isJobTitle(job)){$('jobError').hidden=false;$('jobError').textContent='يرجى كتابة المسمّى الوظيفي بشكل صحيح.';$('jobTitle').setCustomValidity($('jobError').textContent);$('jobTitle').reportValidity();return}
+ const name=normalizeStudentName($('name').value),role=currentRole(),parent=isParent(role);
+ const childGender=document.querySelector('[name="childGender"]:checked')?.value||'';
+ const childName=normalizeStudentName($('childName').value);
+ if(!(parent?isParentName(name):isArabicName(name))){$('nameError').hidden=false;$('nameError').textContent=parent?'يرجى إدخال اسم صحيح باللغة العربية أو الإنجليزية.':'يرجى إدخال اسم ثنائي أو ثلاثي بالحروف العربية فقط.';$('name').setCustomValidity($('nameError').textContent);$('name').reportValidity();return}
+ if(parent&&!isParentName(childName)){$('childNameError').hidden=false;$('childNameError').textContent='يرجى كتابة اسم الطالب أو الطالبة بشكل صحيح.';$('childName').setCustomValidity($('childNameError').textContent);$('childName').reportValidity();return}
  const mode=document.querySelector('[name="mode"]:checked').value;
  if(mode!==state.mode){state.relation='';state.parts=[null,null,null,null];state.quote=null;state.tab=0}
- state.name=name;state.gender=role;state.stage=staff?'':$('stage').value;state.grade=staff?'':$('grade').value;state.jobTitle=staff?job:'';state.mode=mode;
+ state.name=name;state.gender=role;state.stage=parent?'':$('stage').value;state.grade=parent?'':$('grade').value;state.childGender=parent?childGender:'';state.childName=parent?childName:'';state.mode=mode;
  const ret=editReturn;editReturn=null;
  if(mode==='card'){openLoyalty();return}
  if(mode==='family'&&!state.relation){openRelations();return}

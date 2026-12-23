@@ -287,3 +287,8 @@ button:hover{transform:translateY(-2px)}
     padding-top:calc(var(--mobile-photo-height) - 23px);
   }
 }
+
+/* Parent participant fields */
+.gender.child-gender{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gender input:focus-visible+span{outline:2px solid #b49652;outline-offset:2px}
+#parentFields .field{margin-top:10px}
