@@ -26,7 +26,13 @@ const initialState=()=>({name:'',gender:'',stage:'',grade:'',childGender:'',chil
 function gradeLabel(s){return s.stage==='رياض الأطفال'?'رياض الأطفال – '+s.grade:'الصف '+s.grade+' '+(STAGE_SUFFIX[s.stage]||'')}
 function isParent(role){return role==='ولي أمر'||role==='ولية أمر'}
 function isFeminine(s){return s.gender==='طالبة'||s.gender==='ولية أمر'}
-function participantDetail(s){return isParent(s.gender)?s.gender+' '+(s.childGender==='طالبة'?'الطالبة ':'الطالب ')+s.childName:gradeLabel(s)}
+// Parent gender and child's gender are independent: both are determined by their respective choices.
+function participantDetail(s){
+ if(!isParent(s.gender))return gradeLabel(s);
+ const parentTitle=isFeminine(s)?'ولية أمر':'ولي أمر';
+ const childTitle=s.childGender==='طالبة'?'الطالبة':'الطالب';
+ return parentTitle+' '+childTitle+' '+s.childName;
+}
 function recipientLabel(s){return {'طالب':'للطالب','طالبة':'للطالبة','ولي أمر':'لولي الأمر','ولية أمر':'لولية الأمر'}[s.gender]||'للمشارك'}
 function isParentName(s){return s.length<=75&&/\p{L}.*\p{L}/u.test(s)&&/^[\p{L}\p{M} .’'\-]+$/u.test(s)}
 function heroTitle(s){return s.mode==='family'?'رسالة إلى البطل '+s.relation+' العزيز':s.mode==='hero-family'?'رسالة إلى أسرة البطل':'رسالة إلى بطل'}
@@ -171,7 +177,7 @@ function changeScreen(id,step=0){
  document.title=(id==='home'?'يا مال العز':id==='profile'?'عرّفنا بك':id==='relationScreen'?'هوية البطل':id==='composeScreen'?'رسالتي':id==='loyaltyScreen'?'بطاقة الولاء':'المستند جاهز')+' | مدارس جاد العالمية';
 }
 function refreshPreview(){if(!assets.jad)return;if(page==='composeScreen')renderDocument($('letterPreview'),state,assets,'letter');if(page==='loyaltyScreen')renderDocument($('cardPreview'),state,assets,'card');if(page==='resultScreen'&&resultType)renderDocument($('resultCanvas'),state,assets,resultType,true)}
-function setReview(){document.querySelectorAll('[data-review="name"]').forEach(el=>el.textContent=state.name);document.querySelectorAll('[data-review-label="detail"]').forEach(el=>el.textContent=isParent(state.gender)?'صلة المشارك بالطالب':'الصف');document.querySelectorAll('[data-review="detail"]').forEach(el=>el.textContent=participantDetail(state))}
+function setReview(){document.querySelectorAll('[data-review="name"]').forEach(el=>el.textContent=state.name);document.querySelectorAll('[data-review-label="detail"]').forEach(el=>el.textContent=isParent(state.gender)?('صلة '+(isFeminine(state)?'المشاركة':'المشارك')+' '+(state.childGender==='طالبة'?'بالطالبة':'بالطالب')):'الصف');document.querySelectorAll('[data-review="detail"]').forEach(el=>el.textContent=participantDetail(state))}
 function restoreGrades(){const st=$('stage').value;const sel=$('grade');const current=sel.value;sel.replaceChildren(new Option('اختر الصف',''));(GRADES[st]||[]).forEach(v=>sel.add(new Option(v,v)));if((GRADES[st]||[]).includes(current))sel.value=current;sel.disabled=!st}
 function currentRole(){return document.querySelector('[name="gender"]:checked')?.value||''}
 function syncChildLabel(){
@@ -184,10 +190,11 @@ function syncParticipantFields(){
  $('grade').required=!parent;
  if(parent)$('grade').disabled=true;else restoreGrades();
  $('parentFields').hidden=!parent;
+ $('parentRoleLabel').textContent=role==='ولية أمر'?'أنا ولية أمر':'أنا ولي أمر';
  document.querySelectorAll('[name="childGender"]').forEach(el=>{el.disabled=!parent;el.required=parent});
  $('childName').disabled=!parent;$('childName').required=parent;
  $('nameLabel').textContent=parent?(role==='ولية أمر'?'اسم ولية الأمر':'اسم ولي الأمر'):'الاسم كما يظهر في الشهادة';
- $('nameHint').textContent=parent?'اكتب اسمك كما ترغب في ظهوره (عربي أو إنجليزي).':'الاسم الثنائي أو الثلاثي، بالحروف العربية فقط';
+ $('nameHint').textContent=parent?(role==='ولية أمر'?'اكتبي اسمك كما ترغبين في ظهوره (عربي أو إنجليزي).':'اكتب اسمك كما ترغب في ظهوره (عربي أو إنجليزي).'):'الاسم الثنائي أو الثلاثي، بالحروف العربية فقط';
  $('name').setCustomValidity('');$('nameError').hidden=true;
  $('childName').setCustomValidity('');$('childNameError').hidden=true;
  syncChildLabel();

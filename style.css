@@ -180,7 +180,7 @@ button:hover{transform:translateY(-2px)}
 
 .work{align-items:stretch}
 .work>section:first-child{display:flex;flex-direction:column}
-.work>section:first-child .form-end{margin-top:auto;padding-top:18px}
+#profileForm>.form-end{grid-column:1/-1;margin:0;padding:0 2px;gap:14px}
 
 /* Completion screens, kept in the existing olive-and-gold visual identity. */
 .screen[hidden], [hidden]{display:none!important}
